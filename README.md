@@ -2,7 +2,7 @@
 
 A responsive, offline-first workout tracker for building toward 100 push-ups, 100 sit-ups, 100 squats, and a 10 km run each day.
 
-**Live demo:** [ADD DEPLOY LINK]
+**Live demo:** saitamaproject.vercel.app
 
 ## Screenshots
 
