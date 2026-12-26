@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, BarChart3, CalendarDays, ShieldCheck } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 const GOALS = [
   { value: "100", unit: "reps", label: "Push-ups" },
@@ -39,7 +40,7 @@ const NAV_LINKS = [
 export default function HomePage() {
   return (
     <div className="min-h-dvh w-full bg-[#0a0a0a] text-white flex flex-col">
-      {/* Simple Header (Desktop full nav, Mobile clean minimal header — no bottom nav on Home) */}
+      {/* Simple Header (Desktop full nav, Mobile clean minimal header) */}
       <header className="sticky top-0 z-30 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#1f1f1f] pt-safe">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 h-16 md:h-[74px] flex items-center justify-between gap-4">
           <Link href="/" className="inline-flex items-center gap-2.5 shrink-0">
@@ -201,8 +202,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Small Footer */}
-      <footer className="mt-auto border-t border-[#1f1f1f] bg-[#0a0a0a]">
+      {/* Small Footer (extra bottom padding on mobile so bottom nav never covers it) */}
+      <footer className="mt-auto border-t border-[#1f1f1f] bg-[#0a0a0a] pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2.5">
             <BrandMark size={26} />
@@ -231,6 +232,8 @@ export default function HomePage() {
           </p>
         </div>
       </footer>
+
+      <MobileBottomNav />
     </div>
   );
 }

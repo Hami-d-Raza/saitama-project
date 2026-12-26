@@ -109,10 +109,11 @@ const WorkoutContext = createContext<WorkoutContextValue | null>(null);
 
 function exerciseLabelForToast(exercise: ExerciseId, delta: number): string {
   const amt = formatCount(exercise, delta);
+  const singular = delta === 1;
   if (exercise === "run") return `+${amt} km run`;
-  if (exercise === "pushups") return `+${amt} push-ups`;
-  if (exercise === "situps") return `+${amt} sit-ups`;
-  return `+${amt} squats`;
+  if (exercise === "pushups") return `+${amt} ${singular ? "push-up" : "push-ups"}`;
+  if (exercise === "situps") return `+${amt} ${singular ? "sit-up" : "sit-ups"}`;
+  return `+${amt} ${singular ? "squat" : "squats"}`;
 }
 
 export function WorkoutProvider({ children }: { children: React.ReactNode }) {

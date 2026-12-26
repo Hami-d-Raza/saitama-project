@@ -10,6 +10,11 @@ export function registerServiceWorker(): void {
   window.addEventListener("load", () => {
     navigator.serviceWorker
       .register("/sw.js", { scope: "/" })
+      .then((reg) => {
+        reg.update().catch(() => {
+          // ignore offline update check errors
+        });
+      })
       .catch((err) => {
         console.warn("Service worker registration skipped:", err);
       });

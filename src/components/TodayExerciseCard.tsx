@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Check, Plus, X } from "lucide-react";
 import { formatCount } from "@/lib/constants";
 import type { ExerciseId } from "@/lib/types";
@@ -37,7 +37,10 @@ export function TodayExerciseCard({
   const [customInput, setCustomInput] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
   const [mode, setMode] = useState<"add" | "set">("add");
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
+  const pointerMovedRef = useRef(false);
 
+  const isTapCounter = id !== "run";
   const progress = getExerciseProgress(value, target);
   const pct = Math.round(progress * 100);
   const isDone = value >= target;
@@ -45,6 +48,32 @@ export function TodayExerciseCard({
     0,
     id === "run" ? Math.round((target - value) * 100) / 100 : target - value
   );
+
+  const handleRingPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    pointerStartRef.current = { x: e.clientX, y: e.clientY };
+    pointerMovedRef.current = false;
+  };
+
+  const handleRingPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const start = pointerStartRef.current;
+    if (!start) return;
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) {
+      pointerMovedRef.current = true;
+    }
+  };
+
+  const handleRingPointerCancel = () => {
+    pointerStartRef.current = null;
+    pointerMovedRef.current = true;
+  };
+
+  const handleRingClick = () => {
+    const moved = pointerMovedRef.current;
+    pointerStartRef.current = null;
+    pointerMovedRef.current = false;
+    if (moved) return;
+    onAdd(1);
+  };
 
   const maxAdd = id === "run" ? Math.min(maxSingleInput, 50) : Math.min(maxSingleInput, 500);
   const maxTotal = id === "run" ? 200 : 2000;
@@ -112,20 +141,54 @@ export function TodayExerciseCard({
                 : `${formatCount(id, remaining)} ${unit} remaining`}
             </p>
           </div>
-          {isDone && (
+          {isDone ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#c8f542] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#0a0a0a] shrink-0">
               <Check className="w-3 h-3 stroke-[3]" />
               Done
             </span>
-          )}
+          ) : isTapCounter ? (
+            <span className="inline-flex items-center rounded-full bg-[#242424] border border-[#303030] px-2.5 py-1 text-[10px] font-semibold text-[#8f8f8f] tabular-nums shrink-0">
+              {pct}%
+            </span>
+          ) : null}
         </div>
 
         <div className="flex flex-row items-center gap-4 lg:flex-col lg:items-center lg:gap-4 lg:py-2">
-          <LimeProgressRing progress={progress} size={96} strokeWidth={9}>
-            <span className="font-display text-[30px] leading-none text-white tabular-nums">
-              <AnimatedNumber value={pct} />%
-            </span>
-          </LimeProgressRing>
+          {isTapCounter ? (
+            <button
+              type="button"
+              onPointerDown={handleRingPointerDown}
+              onPointerMove={handleRingPointerMove}
+              onPointerCancel={handleRingPointerCancel}
+              onClick={handleRingClick}
+              aria-label={`Add 1 ${unit} to ${label}`}
+              className="group relative inline-flex items-center justify-center rounded-full touch-manipulation select-none transition-transform duration-100 shrink-0 focus-visible:outline-2 focus-visible:outline-[#c8f542] focus-visible:outline-offset-4 cursor-pointer"
+            >
+              <LimeProgressRing
+                progress={progress}
+                size={108}
+                strokeWidth={9}
+                innerFillClassName={
+                  isDone
+                    ? "fill-[#202614] group-hover:fill-[#273018] group-active:fill-[#2f3a1c]"
+                    : "fill-[#222222] group-hover:fill-[#2b2b2b] group-active:fill-[#333333]"
+                }
+              >
+                <span className="font-display text-[36px] leading-none text-white tabular-nums transition-transform duration-100 group-hover:scale-105">
+                  <AnimatedNumber value={value} />
+                </span>
+                <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#c8f542] leading-none">
+                  Tap +1
+                </span>
+              </LimeProgressRing>
+            </button>
+          ) : (
+            <LimeProgressRing progress={progress} size={108} strokeWidth={9}>
+              <span className="font-display text-[32px] leading-none text-white tabular-nums">
+                <AnimatedNumber value={pct} />%
+              </span>
+            </LimeProgressRing>
+          )}
 
           <div className="lg:text-center tabular-nums">
             <div className="text-[28px] lg:text-[30px] font-semibold text-white leading-none">

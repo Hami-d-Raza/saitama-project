@@ -7,6 +7,7 @@ interface LimeProgressRingProps {
   size?: number;
   strokeWidth?: number;
   variant?: "dark" | "lime";
+  innerFillClassName?: string;
   children?: React.ReactNode;
 }
 
@@ -19,12 +20,14 @@ export function LimeProgressRing({
   size = 96,
   strokeWidth = 9,
   variant = "dark",
+  innerFillClassName,
   children,
 }: LimeProgressRingProps) {
   const clamped = Math.max(0, Math.min(1, progress));
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - clamped);
+  const innerRadius = Math.max(0, radius - strokeWidth / 2 - 2);
 
   const trackColor = variant === "lime" ? "rgba(10,10,10,0.18)" : "#262626";
   const strokeColor = variant === "lime" ? "#0a0a0a" : "#c8f542";
@@ -41,6 +44,14 @@ export function LimeProgressRing({
         className="-rotate-90"
         aria-hidden="true"
       >
+        {innerFillClassName && (
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={innerRadius}
+            className={`transition-colors duration-100 ${innerFillClassName}`}
+          />
+        )}
         <circle
           cx={size / 2}
           cy={size / 2}

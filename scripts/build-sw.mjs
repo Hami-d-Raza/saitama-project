@@ -53,8 +53,8 @@ const hash = crypto
   .digest("hex")
   .slice(0, 10);
 
-const swSource = `// Saitama Project Service Worker — v3
-const CACHE_NAME = "saitama-project-v3-${hash}";
+const swSource = `// Saitama Project Service Worker — v4
+const CACHE_NAME = "saitama-project-v4-${hash}";
 const PRECACHE_URLS = ${JSON.stringify(urls, null, 2)};
 
 self.addEventListener("install", (event) => {
@@ -133,4 +133,4 @@ fs.writeFileSync(PUBLIC_SW, swSource, "utf8");
 if (hasOut) {
   fs.writeFileSync(OUT_SW, swSource, "utf8");
 }
-console.log(`Generated service worker (v3-${hash}) with ${urls.length} precached URLs.`);
+console.log(`Generated service worker (v4-${hash}) with ${urls.length} precached URLs.`);
