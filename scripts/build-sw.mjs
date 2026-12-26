@@ -31,7 +31,6 @@ const defaultUrls = [
   "/calendar/",
   "/stats/",
   "/settings/",
-  "/levels/",
   "/manifest.json",
   "/athlete.jpeg",
   "/favicon.ico",

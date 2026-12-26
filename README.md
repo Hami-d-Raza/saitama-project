@@ -43,7 +43,7 @@ From `package.json`:
 
 ## Run Locally
 
-Requires Node.js 22+.
+Requires Node.js 22.12+.
 
 ```bash
 # Install dependencies
@@ -57,13 +57,6 @@ npm run lint
 
 # Build static export and generate service worker
 npm run build
-```
-
-Note: On Node `22.11.0`, Tailwind CSS 4 requires `--experimental-require-module` during `npm run build` (Node `22.12+` does not need the flag):
-
-```powershell
-# PowerShell
-$env:NODE_OPTIONS="--experimental-require-module"; npm run build
 ```
 
 To regenerate favicons and PWA icons from `public/athlete.jpeg`:

@@ -40,7 +40,6 @@ export function SiteShell({ children }: SiteShellProps) {
   const isActive = (href: string) => {
     const cleanPath = pathname.replace(/\/+$/, "") || "/";
     const cleanHref = href.replace(/\/+$/, "") || "/";
-    if (cleanHref === "/settings" && cleanPath === "/levels") return true;
     return cleanPath === cleanHref;
   };
 

@@ -1,20 +1,15 @@
 {
   "name": "saitama-project",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "Responsive, offline-first workout tracker for 100 push-ups, 100 sit-ups, 100 squats, and a 10 km run daily.",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "next dev",
     "build": "next build && node scripts/build-sw.mjs",
     "start": "next start",
     "lint": "tsc --noEmit",
     "generate:icons": "node scripts/generate-icons.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "private": "true",
   "dependencies": {
     "idb": "^8.0.4",
     "lucide-react": "^1.96.0",
